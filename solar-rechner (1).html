@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarPilot</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B2A;--navy2:#162436;--yellow:#F5C518;--ydim:rgba(245,197,24,.15);
+  --green:#2ECC71;--gdim:rgba(46,204,113,.15);--mid:#8899aa;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:#fff;overflow-x:hidden}
+
+/* LANDING */
+#landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;padding:2rem;text-align:center}
+.rings{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.ring{position:absolute;top:50%;left:50%;border-radius:50%;border:1px solid rgba(245,197,24,.1);
+  transform:translate(-50%,-50%);animation:pulse 4s ease-in-out infinite}
+.ring:nth-child(1){width:300px;height:300px;animation-delay:0s}
+.ring:nth-child(2){width:500px;height:500px;animation-delay:1s}
+.ring:nth-child(3){width:700px;height:700px;animation-delay:2s}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:.08}}
+.land-content{position:relative;z-index:1;max-width:760px}
+.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);margin-bottom:1.2rem;font-weight:600}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,7vw,5rem);font-weight:800;line-height:1.05;margin-bottom:1.2rem}
+h1 span{background:linear-gradient(135deg,var(--yellow),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{font-size:1.05rem;color:var(--mid);max-width:500px;margin:0 auto 2.5rem;line-height:1.7}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.5rem;text-align:left}
+.fc{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:1.2rem}
+.fc .ico{font-size:1.6rem;margin-bottom:.6rem}
+.fc h3{font-family:'Syne',sans-serif;font-size:.88rem;margin-bottom:.3rem}
+.fc p{font-size:.78rem;color:var(--mid);line-height:1.5}
+.cta{display:inline-flex;align-items:center;gap:.6rem;background:var(--yellow);color:var(--navy);
+  font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;padding:.95rem 2.2rem;border-radius:50px;
+  border:none;cursor:pointer;box-shadow:0 0 40px rgba(245,197,24,.35);transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 4px 50px rgba(245,197,24,.55)}
+
+/* APP */
+#app{display:none;min-height:100vh}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2rem;
+  border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;z-index:100;
+  background:rgba(13,27,42,.92);backdrop-filter:blur(12px)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem}
+.logo span{color:var(--yellow)}
+.wrap{max-width:860px;margin:0 auto;padding:3rem 2rem}
+.sec-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:.4rem}
+.sec-sub{font-size:.85rem;color:var(--mid);margin-bottom:2.5rem;line-height:1.5}
+
+/* SLIDERS */
+.cgrp{margin-bottom:2rem}
+.clabel{display:flex;justify-content:space-between;align-items:center;margin-bottom:.55rem}
+.clabel-txt{font-size:.85rem;font-weight:500;display:flex;align-items:center;gap:.4rem}
+.cval{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--yellow);
+  background:var(--ydim);padding:.2rem .65rem;border-radius:6px;min-width:90px;text-align:right}
+.cval.g{color:var(--green);background:var(--gdim)}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;
+  background:rgba(255,255,255,.1);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;
+  border-radius:50%;background:var(--yellow);box-shadow:0 0 10px rgba(245,197,24,.5);cursor:pointer}
+input[type=range].g::-webkit-slider-thumb{background:var(--green);box-shadow:0 0 10px rgba(46,204,113,.5)}
+.chint{font-size:.72rem;color:var(--mid);margin-top:.35rem}
+.divider{border:none;border-top:1px solid rgba(255,255,255,.06);margin:2rem 0}
+.calcbtn{width:100%;background:linear-gradient(135deg,var(--yellow),#f0a500);color:var(--navy);
+  font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;padding:1rem;border-radius:12px;
+  border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.calcbtn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(245,197,24,.4)}
+
+/* PRODUCT CARDS */
+.prod-section{margin-top:2.5rem}
+.prod-section-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;
+  margin-bottom:1rem;color:var(--yellow);display:flex;align-items:center;gap:.5rem}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:.5rem}
+.card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:1.3rem;position:relative;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(245,197,24,.3);transform:translateY(-2px)}
+.card-ico{font-size:1.8rem;margin-bottom:.7rem}
+.card-name{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:.2rem}
+.card-brand{font-size:.73rem;color:var(--mid);margin-bottom:.8rem}
+.card-specs{font-size:.78rem;color:#aabbcc;line-height:1.8;margin-bottom:.9rem}
+.card-specs b{color:#fff}
+.card-price{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--yellow);margin-bottom:.9rem}
+.card-link{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:600;
+  color:var(--navy);background:var(--yellow);padding:.4rem .9rem;border-radius:7px;text-decoration:none}
+.card-link:hover{opacity:.85}
+.badge{position:absolute;top:.9rem;right:.9rem;font-size:.65rem;font-weight:700;
+  padding:.2rem .5rem;border-radius:20px;text-transform:uppercase;letter-spacing:.04em}
+.badge-best{background:rgba(245,197,24,.2);color:var(--yellow)}
+.badge-val{background:rgba(46,204,113,.2);color:var(--green)}
+.badge-prem{background:rgba(180,110,245,.2);color:#b46ef5}
+
+/* ROI */
+.roi-box{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);
+  border-radius:18px;padding:2rem;margin-top:2.5rem}
+.roi-hdr{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
+.roi-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+.sp-ctrl{display:flex;align-items:center;gap:.8rem;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:.6rem 1rem;flex-wrap:wrap}
+.sp-lbl{font-size:.78rem;color:var(--mid);white-space:nowrap}
+.sp-val{font-family:'Syne',sans-serif;font-weight:700;color:var(--green);white-space:nowrap;min-width:75px;text-align:right}
+canvas#chart{width:100%!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.stat{text-align:center;padding:1rem;background:rgba(255,255,255,.03);border-radius:12px;border:1px solid rgba(255,255,255,.06)}
+.stat-v{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--yellow);display:block}
+.stat-v.g{color:var(--green)}
+.stat-l{font-size:.72rem;color:var(--mid);margin-top:.3rem;display:block}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;
+  align-items:center;justify-content:center;padding:1rem}
+.modal{background:var(--navy2);border:1px solid rgba(245,197,24,.3);border-radius:18px;
+  padding:2.2rem;max-width:400px;width:100%;text-align:center;animation:min .3s ease}
+@keyframes min{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal .ico{font-size:2.8rem;margin-bottom:.8rem}
+.modal h3{font-family:'Syne',sans-serif;font-size:1.2rem;margin-bottom:.7rem}
+.modal p{font-size:.85rem;color:var(--mid);line-height:1.6;margin-bottom:1.6rem}
+.modal-btn{background:var(--yellow);color:var(--navy);font-family:'Syne',sans-serif;
+  font-weight:700;font-size:.88rem;padding:.75rem 1.8rem;border-radius:9px;border:none;cursor:pointer}
+
+#results{display:none}
+
+@media(max-width:600px){
+  .feat{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .sp-ctrl{flex-direction:column;align-items:flex-start}
+  #spSlider{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<section id="landing">
+  <div class="rings">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+  <div class="land-content">
+    <p class="eyebrow">✦ Kostenloser Solar-Konfigurator</p>
+    <h1>Deine Energie.<br><span>Dein Investment.</span></h1>
+    <p class="sub">3 Regler einstellen – passende Produkte werden sofort angezeigt, inklusive Amortisations-Zeitleiste.</p>
+    <div class="feat">
+      <div class="fc"><div class="ico">🎚️</div><h3>3 Regler</h3><p>Fläche, Modulbudget, Speicherbudget – fertig.</p></div>
+      <div class="fc"><div class="ico">📦</div><h3>Produktempfehlung</h3><p>Passende echte Produkte für dein Budget.</p></div>
+      <div class="fc"><div class="ico">📈</div><h3>Amortisation</h3><p>Zeitleiste zeigt wann du plus machst.</p></div>
+    </div>
+    <button class="cta" onclick="startApp()">
+      Jetzt kostenlos beginnen
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app">
+  <header class="hdr">
+    <div class="logo">Solar<span>Pilot</span></div>
+    <span style="font-size:.78rem;color:var(--mid)">Kostenloser Konfigurator</span>
+  </header>
+
+  <div class="wrap">
+    <h2 class="sec-title">Deine Konfiguration</h2>
+    <p class="sec-sub">Stelle die drei Regler ein – passende Produkte und die Zeitleiste erscheinen automatisch.</p>
+
+    <div class="cgrp">
+      <div class="clabel">
+        <span class="clabel-txt">🟦 Dachfläche</span>
+        <span class="cval" id="vQm">30 m²</span>
+      </div>
+      <input type="range" id="sQm" min="5" max="120" value="30" step="1" oninput="upd()">
+      <p class="chint">5 – 120 m² · ca. 165 W pro m²</p>
+    </div>
+
+    <div class="cgrp">
+      <div class="clabel">
+        <span class="clabel-txt">☀️ Budget Solarmodule</span>
+        <span class="cval" id="vMod">3.500 €</span>
+      </div>
+      <input type="range" id="sMod" min="200" max="30000" value="3500" step="100" oninput="upd()">
+      <p class="chint">200 – 30.000 € · inkl. Wechselrichter</p>
+    </div>
+
+    <div class="cgrp">
+      <div class="clabel">
+        <span class="clabel-txt">🔋 Budget Stromspeicher</span>
+        <span class="cval" id="vSp">4.000 €</span>
+      </div>
+      <input type="range" id="sSp" min="0" max="25000" value="4000" step="200" oninput="upd()">
+      <p class="chint">0 – 25.000 € · 0 = kein Speicher</p>
+    </div>
+
+    <div class="cgrp">
+      <div class="clabel">
+        <span class="clabel-txt">👥 Personen im Haushalt</span>
+        <span class="cval g" id="vPers">3 Personen</span>
+      </div>
+      <input type="range" id="sPers" class="g" min="1" max="6" value="3" step="1" oninput="upd()">
+      <p class="chint">1 – 6 Personen · bestimmt deinen Stromverbrauch</p>
+    </div>
+
+    <div class="cgrp">
+      <div class="clabel">
+        <span class="clabel-txt">🚗 E-Autos im Haushalt</span>
+        <span class="cval g" id="vAuto">0 E-Autos</span>
+      </div>
+      <input type="range" id="sAuto" class="g" min="0" max="4" value="0" step="1" oninput="upd()">
+      <p class="chint">0 – 4 Fahrzeuge · Ø 15.000 km/Jahr · ca. 2.250 kWh/Auto/Jahr</p>
+    </div>
+
+    <div class="cgrp">
+      <div class="clabel">
+        <span class="clabel-txt">🧭 Dachausrichtung</span>
+        <span class="cval" id="vAusr">Süd (100%)</span>
+      </div>
+      <input type="range" id="sAusr" min="0" max="4" value="2" step="1" oninput="upd()">
+      <p class="chint" id="ausrHint">Optimale Ausrichtung für Deutschland</p>
+    </div>
+
+    <!-- Hinweis Sonnenseite -->
+    <div style="background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.25);border-radius:12px;padding:1rem;margin-bottom:2rem;font-size:.8rem;line-height:1.6;color:#ccd6e0">
+      <b style="color:var(--yellow)">⚠️ Wichtiger Hinweis:</b> Diese Berechnung gilt nur für die <b style="color:#fff">direkt besonnte Dachfläche</b>. Verschattete Bereiche (Schornstein, Dachgauben, Nachbargebäude) sowie Nordseiten des Dachs erzeugen deutlich weniger oder gar keinen Strom. Bitte gib nur die tatsächlich nutzbare Sonnenfläche ein.
+    </div>
+
+    <hr class="divider">
+    <button class="calcbtn" onclick="berechne()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Berechnen
+    </button>
+
+    <!-- RESULTS -->
+    <div id="results">
+
+      <!-- Module -->
+      <div class="prod-section">
+        <div class="prod-section-title">☀️ Empfohlene Solarmodule</div>
+        <div class="prod-grid" id="moduleCards"></div>
+      </div>
+
+      <!-- Wechselrichter -->
+      <div class="prod-section">
+        <div class="prod-section-title">⚡ Empfohlener Wechselrichter</div>
+        <div class="prod-grid" id="wrCards"></div>
+      </div>
+
+      <!-- Speicher -->
+      <div class="prod-section" id="speicherSection">
+        <div class="prod-section-title">🔋 Empfohlener Stromspeicher</div>
+        <div class="prod-grid" id="speicherCards"></div>
+      </div>
+
+      <!-- ROI -->
+      <div class="roi-box">
+        <div class="roi-hdr">
+          <div>
+            <div class="roi-title">📈 Amortisations-Zeitleiste</div>
+            <p style="font-size:.78rem;color:var(--mid);margin-top:.25rem">Kumulierter Gewinn/Verlust über 30 Jahre</p>
+          </div>
+          <div class="sp-ctrl">
+            <span class="sp-lbl">Strompreis:</span>
+            <input type="range" id="spSlider" class="g" min="10" max="60" value="32" step="1" oninput="updROI()">
+            <span class="sp-val" id="spVal">0,32 €/kWh</span>
+          </div>
+        </div>
+        <p style="font-size:.78rem;color:var(--mid);margin-bottom:1.2rem" id="verbrauchInfo"></p>
+        <canvas id="chart" height="220"></canvas>
+
+        <!-- Monatschart -->
+        <div style="margin-top:2rem">
+          <p style="font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:.3rem">🗓️ Monatliche Erzeugung vs. Verbrauch</p>
+          <p style="font-size:.75rem;color:var(--mid);margin-bottom:.9rem">Realistische Sonnenstunden-Verteilung für Deutschland (DWD-Daten)</p>
+          <canvas id="monthChart" height="160"></canvas>
+          <div style="display:flex;gap:1.2rem;margin-top:.7rem;font-size:.75rem;color:var(--mid)">
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--yellow);margin-right:.3rem"></span>Erzeugung</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--green);margin-right:.3rem"></span>Selbst genutzt</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:rgba(231,76,60,.6);margin-right:.3rem"></span>Vom Netz bezogen</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat-v" id="sAmort">–</span><span class="stat-l">Amortisation</span></div>
+          <div class="stat"><span class="stat-v g" id="s20">–</span><span class="stat-l">Gewinn nach 20 J.</span></div>
+          <div class="stat"><span class="stat-v" id="sYear">–</span><span class="stat-l">Ø Ersparnis/Jahr</span></div>
+        </div>
+        <div style="margin-top:1.2rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:1rem">
+          <p style="font-size:.75rem;font-weight:600;color:var(--mid);margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.08em">Gesamtkosten-Aufschlüsselung</p>
+          <div id="kostenInfo" style="font-size:.82rem;color:#ccd6e0;line-height:2"></div>
+        </div>
+      </div>
+
+    </div><!-- /results -->
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="ico">⚠️</div>
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <button class="modal-btn" onclick="closeModal()">Verstanden – Regler anpassen</button>
+  </div>
+</div>
+
+<script>
+/* ── PRODUKTDATENBANK ─────────────────────────────────────────── */
+
+// MODULE: [minBudget, maxBudget, minQm, maxQm, objekt]
+const MODULE_DB = [
+  // Balkonkraftwerk / Kleinstanlagen
+  { minMod:200, maxMod:799, minQm:0, maxQm:999, p:{
+    ico:'☀️', name:'Deye Sun600G3-EU', brand:'Deye · Balkonkraftwerk',
+    specs:'<b>600 W</b> Leistung · <b>2 Module</b> à 300 Wp · Plug & Play',
+    price:349, badge:'badge-val', badgeTxt:'Preis-Tipp', size:'600 W',
+    url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=Deye+SUN600G3-EU-230&sorting=qf'
+  }},
+  // Kleine Hausdach-Anlage
+  { minMod:800, maxMod:2999, minQm:0, maxQm:30, p:{
+    ico:'☀️', name:'Jinko Solar Eagle 400 Wp', brand:'JinkoSolar · Monokristallin',
+    specs:'<b>400 Wp</b> pro Modul · Wirkungsgrad <b>20,8 %</b> · 6–8 Module empfohlen',
+    price:1800, badge:'badge-val', badgeTxt:'Preis-Tipp', size:'400 Wp',
+    url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=JinkoSolar+Eagle+400+Wp&sorting=qf'
+  }},
+  { minMod:800, maxMod:2999, minQm:31, maxQm:999, p:{
+    ico:'☀️', name:'Canadian Solar HiKu6 410 Wp', brand:'Canadian Solar · Monokristallin',
+    specs:'<b>410 Wp</b> pro Modul · Wirkungsgrad <b>21,1 %</b> · 8–10 Module',
+    price:2400, badge:'badge-val', badgeTxt:'Preis-Tipp', size:'410 Wp',
+    url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=Canadian+Solar+HiKu6+410+Wp&sorting=qf'
+  }},
+  // Mittleres Budget
+  { minMod:3000, maxMod:7999, minQm:0, maxQm:40, p:{
+    ico:'☀️', name:'Q CELLS Q.PEAK DUO ML-G10+ 405 Wp', brand:'Q CELLS · Made in Germany',
+    specs:'<b>405 Wp</b> pro Modul · Wirkungsgrad <b>21,4 %</b> · 10 Module · 4,05 kWp',
+    price:4200, badge:'badge-best', badgeTxt:'Beste Wahl', size:'405 Wp · 4,05 kWp',
+    url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=Q+CELLS+Q.PEAK+DUO+ML-G10+405&sorting=qf'
+  }},
+  { minMod:3000, maxMod:7999, minQm:41, maxQm:999, p:{
+    ico:'☀️', name:'LONGi Solar Hi-MO 5m 420 Wp', brand:'LONGi · Monokristallin PERC',
+    specs:'<b>420 Wp</b> pro Modul · Wirkungsgrad <b>21,7 %</b> · 14 Module · 5,88 kWp',
+    price:5800, badge:'badge-best', badgeTxt:'Beste Wahl', size:'420 Wp · 5,88 kWp',
+    url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=LONGi+Hi-MO+5m+420+Wp&sorting=qf'
+  }},
+  // Großes Budget
+  { minMod:8000, maxMod:19999, minQm:0, maxQm:60, p:{
+    ico:'☀️', name:'SunPower Maxeon 3 400 Wp', brand:'SunPower · Premium',
+    specs:'<b>400 Wp</b> pro Modul · Wirkungsgrad <b>22,6 %</b> · 16 Module · 6,4 kWp · 40 J. Garantie',
+    price:9500, badge:'badge-prem', badgeTxt:'Premium', size:'400 Wp · 6,4 kWp',
+    url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=SunPower+Maxeon+3+400+Wp&sorting=qf'
+  }},
+  { minMod:8000, maxMod:19999, minQm:61, maxQm:999, p:{
+    ico:'☀️', name:'REC Alpha Pure-R 430 Wp', brand:'REC Group · Premium',
+    specs:'<b>430 Wp</b> pro Modul · Wirkungsgrad <b>22,3 %</b> · 20 Module · 8,6 kWp',
+    price:13500, badge:'badge-prem', badgeTxt:'Premium', size:'430 Wp · 8,6 kWp',
+    url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=REC+Alpha+Pure-R+430&sorting=qf'
+  }},
+  // Sehr großes Budget
+  { minMod:20000, maxMod:99999, minQm:0, maxQm:999, p:{
+    ico:'☀️', name:'SunPower Maxeon 6 440 Wp', brand:'SunPower · Top-Klasse',
+    specs:'<b>440 Wp</b> pro Modul · Wirkungsgrad <b>22,8 %</b> · 25 Module · 11 kWp · 40 J. Garantie',
+    price:24000, badge:'badge-prem', badgeTxt:'Premium', size:'440 Wp · 11 kWp',
+    url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=SunPower+Maxeon+6+440+Wp&sorting=qf'
+  }},
+];
+
+// WECHSELRICHTER
+const WR_DB = [
+  { minMod:200,  maxMod:799,  p:{ ico:'⚡', name:'Hoymiles HMS-600-2T', brand:'Hoymiles · Mikrowechselrichter', specs:'<b>600 W</b> · WLAN-Monitoring · für 2 Module', price:119, badge:'badge-val', badgeTxt:'Preis-Tipp', size:'600 W', url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=Hoymiles+HMS-600-2T&sorting=qf' }},
+  { minMod:800,  maxMod:2999, p:{ ico:'⚡', name:'Growatt MIN 3000TL-X', brand:'Growatt · String-Wechselrichter', specs:'<b>3 kW</b> · WiFi · IP65 · 97,2 % Wirkungsgrad', price:450, badge:'badge-val', badgeTxt:'Preis-Tipp', size:'3 kW', url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=Growatt+MIN+3000TL-X&sorting=qf' }},
+  { minMod:3000, maxMod:7999, p:{ ico:'⚡', name:'Fronius Primo 5.0-1', brand:'Fronius · Österreich', specs:'<b>5 kW</b> · Datamanager 2.0 · 97,7 % Wirkungsgrad · 7 J. Garantie', price:1100, badge:'badge-best', badgeTxt:'Beste Wahl', size:'5 kW', url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=Fronius+Primo+5.0-1&sorting=qf' }},
+  { minMod:8000, maxMod:99999,p:{ ico:'⚡', name:'SMA Sunny Boy 8.0', brand:'SMA · Made in Germany', specs:'<b>8 kW</b> · SMA ShadeFix · 97,2 % · 10 J. Garantie', price:1800, badge:'badge-prem', badgeTxt:'Premium', size:'8 kW', url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=SMA+Sunny+Boy+8.0&sorting=qf' }},
+];
+
+// SPEICHER
+const SPEICHER_DB = [
+  { minSp:200,  maxSp:999,  p:{ ico:'🔋', name:'Jackery Explorer 1000 Pro', brand:'Jackery · Portable', specs:'<b>1 kWh</b> Kapazität · 1 kW Ausgang · LiFePO4 · portabel', price:699, badge:'badge-val', badgeTxt:'Preis-Tipp', size:'1 kWh', url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=Jackery+Explorer+1000+Pro&sorting=qf' }},
+  { minSp:1000, maxSp:2999, p:{ ico:'🔋', name:'Pylontech US2000C', brand:'Pylontech · Rack-Speicher', specs:'<b>2,4 kWh</b> · 6000 Zyklen · LiFePO4 · erweiterbar', price:1200, badge:'badge-val', badgeTxt:'Preis-Tipp', size:'2,4 kWh', url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=Pylontech+US2000C&sorting=qf' }},
+  { minSp:3000, maxSp:6999, p:{ ico:'🔋', name:'BYD Battery-Box Premium HVS 5.1', brand:'BYD · Hochvolt', specs:'<b>5,1 kWh</b> · >6000 Zyklen · LiFePO4 · erweiterbar bis 12,8 kWh', price:3800, badge:'badge-best', badgeTxt:'Beste Wahl', size:'5,1 kWh', url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=BYD+Battery-Box+Premium+HVS+5.1&sorting=qf' }},
+  { minSp:7000, maxSp:12999,p:{ ico:'🔋', name:'sonnen eco 8', brand:'sonnen · Made in Germany', specs:'<b>8 kWh</b> · 10.000 Zyklen · All-in-One · Notstrom · 10 J. Garantie', price:8500, badge:'badge-prem', badgeTxt:'Premium', size:'8 kWh', url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=sonnen+eco+8&sorting=qf' }},
+  { minSp:13000,maxSp:99999,p:{ ico:'🔋', name:'E3/DC S10 E 19 kWh', brand:'E3/DC · Made in Germany', specs:'<b>19 kWh</b> · Hauskraftwerk · Notstrom · Wallbox-fähig · 10 J. Garantie', price:16000, badge:'badge-prem', badgeTxt:'Premium', size:'19 kWh', url:'https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=E3%2FDC+S10+E+19+kWh&sorting=qf' }},
+];
+
+/* ── LOGIK ─────────────────────────────────────────────────────── */
+let roiState = {};
+
+function startApp() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  upd();
+}
+
+function fmt(n) {
+  return n.toLocaleString('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:0});
+}
+
+// Durchschnittlicher Jahresverbrauch pro Personenzahl (BDEW-Richtwerte, kWh/Jahr)
+const VERBRAUCH_PRO_PERSON = { 1:1500, 2:2500, 3:3500, 4:4250, 5:4900, 6:5500 };
+
+// Dachausrichtung → Ertragsfaktor (Quelle: DGS/Fraunhofer ISE, 30–35° Neigung)
+const AUSRICHTUNG = [
+  { label: 'Nord (50%)',     faktor: 0.50, hint: 'Nordseite – sehr ungünstig, nur im Notfall' },
+  { label: 'Ost/West (72%)', faktor: 0.72, hint: 'Ost- oder Westseite – häufig bei Satteldächern' },
+  { label: 'Süd (100%)',     faktor: 1.00, hint: 'Optimale Ausrichtung für Deutschland' },
+  { label: 'SO/SW (92%)',    faktor: 0.92, hint: 'Südost/Südwest – sehr gut, nur leicht reduziert' },
+  { label: 'Flachdach (87%)',faktor: 0.87, hint: 'Flachdach mit Aufständerung nach Süden möglich' },
+];
+
+function upd() {
+  const qm   = +document.getElementById('sQm').value;
+  const mod  = +document.getElementById('sMod').value;
+  const sp   = +document.getElementById('sSp').value;
+  const pers = +document.getElementById('sPers').value;
+  const ausr = +document.getElementById('sAusr').value;
+  const auto = +document.getElementById('sAuto').value;
+  document.getElementById('vQm').textContent   = qm + ' m²';
+  document.getElementById('vMod').textContent  = fmt(mod);
+  document.getElementById('vSp').textContent   = sp === 0 ? 'kein Speicher' : fmt(sp);
+  document.getElementById('vPers').textContent = pers + (pers === 1 ? ' Person' : ' Personen');
+  document.getElementById('vAuto').textContent = auto === 0 ? 'kein E-Auto' : auto + (auto === 1 ? ' E-Auto' : ' E-Autos');
+  document.getElementById('vAusr').textContent = AUSRICHTUNG[ausr].label;
+  document.getElementById('ausrHint').textContent = AUSRICHTUNG[ausr].hint;
+}
+
+function updROI() {
+  const preis = +document.getElementById('spSlider').value;
+  document.getElementById('spVal').textContent = '0,' + String(preis).padStart(2,'0') + ' €/kWh';
+  if (roiState.cost) drawChart();
+}
+
+function findProduct(db, mod, sp, qm) {
+  // db entries have minMod/maxMod/minQm/maxQm or minSp/maxSp
+  return db.find(e => {
+    const modOk  = e.minMod  !== undefined ? (mod >= e.minMod  && mod  <= e.maxMod)  : true;
+    const spOk   = e.minSp   !== undefined ? (sp  >= e.minSp   && sp   <= e.maxSp)   : true;
+    const qmOk   = e.minQm   !== undefined ? (qm  >= e.minQm   && qm   <= e.maxQm)   : true;
+    return modOk && spOk && qmOk;
+  });
+}
+
+function berechne() {
+  const qm   = +document.getElementById('sQm').value;
+  const mod  = +document.getElementById('sMod').value;
+  const sp   = +document.getElementById('sSp').value;
+  const pers = +document.getElementById('sPers').value;
+  const auto = +document.getElementById('sAuto').value;
+  const ausr = +document.getElementById('sAusr').value;
+  const ausrFaktor = AUSRICHTUNG[ausr].faktor;
+
+  // Validierung
+  if (mod < 200) { showModal('Budget zu gering', 'Für Solarmodule werden mindestens 200 € benötigt (Balkonkraftwerk). Bitte erhöhe das Budget.'); return; }
+  if (sp > 0 && sp < 200) { showModal('Speicher-Budget zu gering', 'Sinnvolle Speicher starten ab 200 €. Setze das Budget auf 0 € wenn du keinen Speicher möchtest.'); return; }
+
+  // Produkte finden
+  const modEntry  = findProduct(MODULE_DB.filter(e => e.minMod !== undefined), mod, sp, qm);
+  const wrEntry   = WR_DB.find(e => mod >= e.minMod && mod <= e.maxMod);
+  const spEntry   = sp > 0 ? SPEICHER_DB.find(e => sp >= e.minSp && sp <= e.maxSp) : null;
+
+  if (!modEntry) { showModal('Kein passendes Produkt', 'Für diese Kombination aus Fläche und Budget wurde kein passendes Produkt gefunden. Bitte passe die Regler an.'); return; }
+
+  // Render
+  renderCards('moduleCards',  [modEntry.p]);
+  renderCards('wrCards',      wrEntry ? [wrEntry.p] : []);
+  document.getElementById('speicherSection').style.display = sp > 0 ? 'block' : 'none';
+  if (spEntry) renderCards('speicherCards', [spEntry.p]);
+
+  // ROI: Erzeugung vs. Haushaltsverbrauch
+  const kwp = qm * 0.165;
+  const annualKwh = Math.round(kwp * 950 * ausrFaktor); // Ausrichtungsfaktor eingerechnet
+  // Ø Deutschland: 15.000 km/Jahr, ~15 kWh/100 km = 2.250 kWh/Auto/Jahr
+  const autoVerbrauch = auto * 2250;
+  const hausVerbrauch = VERBRAUCH_PRO_PERSON[pers] + autoVerbrauch;
+
+  // Installationskosten nach kWp-Größe (Ø Deutschland inkl. Gerüst, Elektriker, Anmeldung)
+  let installKosten;
+  if (kwp <= 1)       installKosten = 200;   // Balkonkraftwerk, Plug & Play
+  else if (kwp <= 3)  installKosten = 900;
+  else if (kwp <= 5)  installKosten = 1400;
+  else if (kwp <= 8)  installKosten = 1900;
+  else if (kwp <= 12) installKosten = 2600;
+  else                installKosten = 3500;
+
+  const gesamtkosten = mod + sp + installKosten;
+
+  roiState = { cost: gesamtkosten, modCost: mod, spCost: sp, installKosten, annualKwh, hausVerbrauch, pers, auto, autoVerbrauch, kwp, ausrLabel: AUSRICHTUNG[ausr].label, ausrFaktor };
+  updROI();
+
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderCards(containerId, products) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  products.forEach(p => {
+    el.innerHTML += `
+      <div class="card">
+        ${p.badge ? `<span class="badge ${p.badge}">${p.badgeTxt}</span>` : ''}
+        <div class="card-ico">${p.ico}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-brand">${p.brand}</div>
+        <div class="card-specs">${p.specs}</div>
+        <div class="card-price">ca. ${fmt(p.price)}</div>
+        <a href="${p.url}" target="_blank" rel="noopener" class="card-link">${p.size ? `<span style="opacity:.75;font-size:.72rem;margin-right:.3rem">${p.size} ·</span>` : ''}Preise vergleichen ↗</a>
+      </div>`;
+  });
+}
+
+/* ── MONATLICHE ERZEUGUNG DEUTSCHLAND (% des Jahresertrags, Quelle: DWD/PVGIS) ── */
+// Monatliche Erzeugungsanteile Deutschland (PVGIS, Standort Köln/Mitte, normalisiert auf 1.0)
+// Jan  Feb   Mär   Apr   Mai   Jun   Jul   Aug   Sep   Okt   Nov   Dez
+const MONATS_ANTEIL_RAW = [0.035, 0.046, 0.082, 0.103, 0.122, 0.127, 0.125, 0.113, 0.088, 0.058, 0.033, 0.026];
+const _sum = MONATS_ANTEIL_RAW.reduce((s,v)=>s+v,0);
+const MONATS_ANTEIL = MONATS_ANTEIL_RAW.map(v => v/_sum); // normalisiert → Summe = 1.0
+const MONATS_NAMEN  = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+
+// Tageslicht-Stunden pro Monat (Ø Deutschland) → bestimmt wann Strom produziert wird
+const SONNENSTUNDEN = [2.0, 3.2, 4.8, 6.4, 7.8, 8.5, 8.3, 7.5, 5.8, 3.8, 2.2, 1.6];
+
+// Verbrauchsprofil: Anteil des Tagesverbrauchs der TAGSÜBER anfällt (Rest = Nacht)
+// Tagsüber = wenn Sonne scheint. Mehr im Winter (Heizung, Beleuchtung mehr nachts)
+const TAGES_VERBRAUCH_ANTEIL = [0.32, 0.34, 0.38, 0.42, 0.46, 0.48, 0.50, 0.49, 0.44, 0.39, 0.33, 0.30];
+
+const EINSPEISEVERGUETUNG = 0.082; // €/kWh EEG 2024
+
+function berechneEigenverbrauch(annualKwh, hausVerbrauch, hatSpeicher, kwp) {
+  let eigenverbrauchGesamt = 0;
+  let einspeisung = 0;
+  let netzbezug = 0;
+  const monatsErzeugung = [];
+  const monatsSelbst    = [];
+  const monatsNetz      = [];
+
+  for (let m = 0; m < 12; m++) {
+    const erzeugt    = annualKwh * MONATS_ANTEIL[m];
+    // Monatsverbrauch: Winter höher, Sommer niedriger (Deutschland-typisch)
+    const verbrauchGewicht = [1.18,1.15,1.08,1.00,0.90,0.83,0.80,0.82,0.90,1.00,1.10,1.20][m];
+    const monatsVerbrauch  = (hausVerbrauch / 12) * verbrauchGewicht;
+
+    // Tagsüber: Sonne scheint → direkter Eigenverbrauch möglich
+    const tagsVerbrauch  = monatsVerbrauch * TAGES_VERBRAUCH_ANTEIL[m];
+    const nachtsVerbrauch = monatsVerbrauch * (1 - TAGES_VERBRAUCH_ANTEIL[m]);
+
+    // Direkter Eigenverbrauch tagsüber (begrenzt durch Verbrauch und Erzeugung)
+    const direktEV = Math.min(erzeugt, tagsVerbrauch);
+    let ueberschuss = erzeugt - direktEV;
+
+    // Mit Speicher: Überschuss tagsüber in Akku, nachts entladen
+    let speicherEV = 0;
+    if (hatSpeicher && ueberschuss > 0) {
+      // Speicher kann typisch 70% des Überschusses für die Nacht puffern (Ladeverluste ~10%)
+      speicherEV = Math.min(ueberschuss * 0.70, nachtsVerbrauch);
+      ueberschuss -= speicherEV / 0.70; // Akku wurde befüllt
+    }
+
+    const selbst = direktEV + speicherEV;
+    const netz   = Math.max(0, monatsVerbrauch - selbst);
+    const einsp  = Math.max(0, ueberschuss);
+
+    eigenverbrauchGesamt += selbst;
+    einspeisung          += einsp;
+    netzbezug            += netz;
+
+    monatsErzeugung.push(Math.round(erzeugt));
+    monatsSelbst.push(Math.round(selbst));
+    monatsNetz.push(Math.round(netz));
+  }
+
+  return { eigenverbrauchGesamt, einspeisung, netzbezug, monatsErzeugung, monatsSelbst, monatsNetz };
+}
+
+function drawChart() {
+  const preis = +document.getElementById('spSlider').value / 100;
+  const { cost, annualKwh, hausVerbrauch, pers, auto, autoVerbrauch, modCost, spCost, installKosten } = roiState;
+  const hatSpeicher = spCost > 0;
+  const kwp = roiState.kwp;
+
+  const { eigenverbrauchGesamt, einspeisung, netzbezug, monatsErzeugung, monatsSelbst, monatsNetz }
+    = berechneEigenverbrauch(annualKwh, hausVerbrauch, hatSpeicher, kwp);
+
+  const savings = (eigenverbrauchGesamt * preis) + (einspeisung * EINSPEISEVERGUETUNG);
+  const eigenverbrauchsQuote = Math.round(eigenverbrauchGesamt / annualKwh * 100);
+  const autarkieQuote = Math.round(eigenverbrauchGesamt / hausVerbrauch * 100);
+
+  // 30-Jahres-Kurve
+  const vals = [];
+  let amortYear = null;
+  for (let y = 0; y <= 30; y++) {
+    const v = Math.round(savings * y - cost);
+    vals.push(v);
+    if (amortYear === null && v >= 0) amortYear = y;
+  }
+
+  document.getElementById('sAmort').textContent = amortYear ? amortYear + ' Jahre' : '> 30 J.';
+  document.getElementById('s20').textContent    = fmt(vals[20]);
+  document.getElementById('sYear').textContent  = fmt(Math.round(savings));
+
+  const autoTxt = auto > 0
+    ? ` + <b style="color:#7ec8e3">${auto} E-Auto${auto>1?'s':''} (${autoVerbrauch.toLocaleString('de-DE')} kWh)</b>`
+    : '';
+  document.getElementById('verbrauchInfo').innerHTML =
+    `Jahreserzeugung: <b style="color:#fff">${annualKwh.toLocaleString('de-DE')} kWh</b> <span style="color:var(--mid)">(Ausrichtung: ${roiState.ausrLabel})</span> &nbsp;·&nbsp; `+
+    `Haushaltsverbrauch (${pers} Pers.): <b style="color:#fff">${VERBRAUCH_PRO_PERSON[pers].toLocaleString('de-DE')} kWh</b>${autoTxt} &nbsp;·&nbsp; `+
+    `Selbst genutzt: <b style="color:var(--green)">${Math.round(eigenverbrauchGesamt).toLocaleString('de-DE')} kWh (${eigenverbrauchsQuote}%)</b> &nbsp;·&nbsp; `+
+    `Autarkiegrad: <b style="color:var(--green)">${autarkieQuote}%</b>`;
+
+  document.getElementById('kostenInfo').innerHTML =
+    `☀️ Module &amp; Wechselrichter: <b style="color:#fff">${fmt(modCost)}</b>` +
+    (spCost > 0 ? ` &nbsp;·&nbsp; 🔋 Speicher: <b style="color:#fff">${fmt(spCost)}</b>` : '') +
+    ` &nbsp;·&nbsp; 🔧 Installation: <b style="color:#fff">${fmt(installKosten)}</b>` +
+    ` &nbsp;·&nbsp; <b style="color:var(--yellow)">Gesamt: ${fmt(cost)}</b>`;
+
+  // ── AMORTISATIONS-CHART ──────────────────────────────────
+  drawLineChart(vals, amortYear);
+
+  // ── MONATS-CHART ─────────────────────────────────────────
+  drawMonthChart(monatsErzeugung, monatsSelbst, monatsNetz);
+}
+
+function drawLineChart(vals, amortYear) {
+  const canvas = document.getElementById('chart');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.parentElement.clientWidth;
+  const H = 220;
+  canvas.width  = W*dpr; canvas.height = H*dpr;
+  canvas.style.width = W+'px'; canvas.style.height = H+'px';
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0,0,W,H);
+
+  const pad={t:28,r:16,b:40,l:72};
+  const cw=W-pad.l-pad.r, ch=H-pad.t-pad.b;
+  const mn=Math.min(...vals)*1.12, mx=Math.max(...vals)*1.12, rng=mx-mn;
+  const X=i=>pad.l+(i/30)*cw;
+  const Y=v=>pad.t+ch-((v-mn)/rng)*ch;
+  const zy=Y(0);
+
+  ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=pad.t+ch/4*i;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+cw,y);ctx.stroke();}
+  ctx.strokeStyle='rgba(255,255,255,.18)';ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(pad.l,zy);ctx.lineTo(pad.l+cw,zy);ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.beginPath();ctx.moveTo(X(0),Math.max(Y(vals[0]),zy));
+  for(let i=1;i<=30;i++)ctx.lineTo(X(i),Math.max(Y(vals[i]),zy));
+  ctx.lineTo(X(30),zy);ctx.lineTo(X(0),zy);ctx.closePath();
+  ctx.fillStyle='rgba(231,76,60,.13)';ctx.fill();
+
+  ctx.beginPath();ctx.moveTo(X(0),Math.min(Y(vals[0]),zy));
+  for(let i=1;i<=30;i++)ctx.lineTo(X(i),Math.min(Y(vals[i]),zy));
+  ctx.lineTo(X(30),zy);ctx.lineTo(X(0),zy);ctx.closePath();
+  ctx.fillStyle='rgba(46,204,113,.18)';ctx.fill();
+
+  ctx.beginPath();ctx.moveTo(X(0),Y(vals[0]));
+  for(let i=1;i<=30;i++)ctx.lineTo(X(i),Y(vals[i]));
+  ctx.strokeStyle='#2ECC71';ctx.lineWidth=2.5;ctx.stroke();
+
+  if(amortYear!==null&&amortYear<=30){
+    const ax=X(amortYear);
+    ctx.strokeStyle='rgba(245,197,24,.65)';ctx.lineWidth=1.5;ctx.setLineDash([4,3]);
+    ctx.beginPath();ctx.moveTo(ax,pad.t);ctx.lineTo(ax,pad.t+ch);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='#F5C518';ctx.font="bold 11px Inter,sans-serif";ctx.textAlign='center';
+    ctx.fillText('✓ Jahr '+amortYear,ax,pad.t-6);
+    ctx.beginPath();ctx.arc(ax,Y(vals[amortYear]),5,0,Math.PI*2);ctx.fillStyle='#F5C518';ctx.fill();
+  }
+
+  ctx.fillStyle='rgba(136,153,170,.8)';ctx.font='11px Inter,sans-serif';ctx.textAlign='right';
+  for(let i=0;i<=4;i++){
+    const v=mn+rng/4*(4-i),y=pad.t+ch/4*i;
+    ctx.fillText(Math.abs(v)>=1000?Math.round(v/1000)+'k €':Math.round(v)+' €',pad.l-6,y+4);
+  }
+  ctx.textAlign='center';
+  for(let i=0;i<=30;i+=5)ctx.fillText('J.'+i,X(i),H-8);
+}
+
+function drawMonthChart(erzeugung, selbst, netz) {
+  const canvas = document.getElementById('monthChart');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.parentElement.clientWidth;
+  const H = 160;
+  canvas.width  = W*dpr; canvas.height = H*dpr;
+  canvas.style.width = W+'px'; canvas.style.height = H+'px';
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0,0,W,H);
+
+  const pad={t:10,r:10,b:32,l:52};
+  const cw=W-pad.l-pad.r, ch=H-pad.t-pad.b;
+  const maxVal=Math.max(...erzeugung,...netz)*1.15;
+  const barW=cw/12*0.6, gap=cw/12;
+
+  const X=i=>pad.l+gap*i+gap*0.2;
+  const Y=v=>pad.t+ch-(v/maxVal)*ch;
+  const BH=v=>(v/maxVal)*ch;
+
+  // Grid
+  ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const y=pad.t+ch/4*i;
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+cw,y);ctx.stroke();
+  }
+
+  for(let m=0;m<12;m++){
+    const x=X(m);
+
+    // Erzeugung (gelb, im Hintergrund)
+    ctx.fillStyle='rgba(245,197,24,0.25)';
+    ctx.fillRect(x, Y(erzeugung[m]), barW, BH(erzeugung[m]));
+    ctx.strokeStyle='rgba(245,197,24,0.7)';ctx.lineWidth=1.5;
+    ctx.strokeRect(x, Y(erzeugung[m]), barW, BH(erzeugung[m]));
+
+    // Selbst genutzt (grün, davor)
+    ctx.fillStyle='rgba(46,204,113,0.55)';
+    ctx.fillRect(x+2, Y(selbst[m]), barW-4, BH(selbst[m]));
+
+    // Netzbezug (rot, kleiner Balken rechts daneben)
+    const nx = x + barW + 2;
+    const nBarW = barW * 0.35;
+    ctx.fillStyle='rgba(231,76,60,0.5)';
+    ctx.fillRect(nx, Y(netz[m]), nBarW, BH(netz[m]));
+  }
+
+  // Monatsnamen
+  ctx.fillStyle='rgba(136,153,170,.8)';ctx.font='10px Inter,sans-serif';ctx.textAlign='center';
+  for(let m=0;m<12;m++) ctx.fillText(MONATS_NAMEN[m], X(m)+barW/2, H-10);
+
+  // Y-Labels
+  ctx.textAlign='right';
+  for(let i=0;i<=4;i++){
+    const v=maxVal/4*(4-i), y=pad.t+ch/4*i;
+    ctx.fillText(Math.round(v)+' kWh', pad.l-5, y+4);
+  }
+}
+
+function showModal(t,txt){document.getElementById('mTitle').textContent=t;document.getElementById('mText').textContent=txt;document.getElementById('modalBg').style.display='flex';}
+function closeModal(){document.getElementById('modalBg').style.display='none';}
+
+upd();
+</script>
+</body>
+</html>
